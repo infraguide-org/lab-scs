@@ -1,7 +1,7 @@
 ---
-# Source: https://github.com/infraguide-org/lab-openstack
+# Source: https://github.com/infraguide-org/lab-scs
 # Copyright (c) 2026 infraguide.org, MIT License
-title:       "OpenStack Workshop Slides"
+title:       "SCS Workshop Slides"
 order: 2
 description: "Free OpenStack workshop slides: Deploy and operate a multi-node OpenStack cloud."
 keywords:    "openstack,private cloud,workshop,workshops,operations,troubleshoouting deployment,operations,networking,monitoring,troubleshooting,automation,testing"
