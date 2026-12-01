@@ -5,12 +5,18 @@
 # side:  top | bottom   (default: bottom)
 # style: normal | grey  (default: normal)
 networks:
-  - {id: services, label: Services,        color: "#2f9e44", side: top}
-  - {id: storage0, label: Storage Public,  color: "#1971c2"}
-  - {id: storage1, label: Storage Cluster, color: "#9c36b5"}
+  - {id: services,     label: Services,      color: "#2f9e44", side: top}
+  - {id: controlplane, label: Control Plane, color: "#e8590c", side: top}
+  - {id: lbmanagement, label: LB Management, color: "#0c8599", side: top}
+  - {id: dataplane,    label: Data Plane,    color: "#7048e8"}
+  - {id: storage0,     label: Storage,       color: "#d6336c"}
+  - {id: public,       label: Public,        color: "#1971c2"}
+  - {id: external,     label: External,      color: "#795548"}
 # host_groups: hosts = names or patterns from server_conf (order as in env.yaml)
 #   scalable: true -> only the first and the last host of the group, "..." in between
 host_groups:
-  - {name: Monitors, hosts: ["cephmon*"]}
-  - {name: Grafana,  hosts: ["cephgra*"]}
-  - {name: OSDs,     hosts: ["cephosd*"], scalable: true}
+  - {name: Control,    hosts: ["controller*"]}
+  - {name: Network,    hosts: ["network*"]}
+  - {name: Compute,    hosts: ["compute*"], scalable: true}
+  - {name: Other,      hosts: [monitor01, testing]}
+
