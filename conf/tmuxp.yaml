@@ -53,7 +53,6 @@ windows:
       - ssh -t router.lab.nfgd.net     sudo su -
       - ssh -t dns.lab.nfgd.net        sudo su -
       - ssh -t proxy.lab.nfgd.net      sudo su -
-      - ssh -t recorder.lab.nfgd.net   sudo su -
       - ssh -t registry.lab.nfgd.net   sudo su -
       - ssh -t hypervisor.lab.nfgd.net
       - ''
@@ -64,5 +63,6 @@ windows:
     shell_command_before:
       - cd ~/
     panes:
+      - ssh -t seed.mgmt.lab.nfgd.net  sudo su -
       - cd /opt/configuration/
       - cd /opt/configuration/
