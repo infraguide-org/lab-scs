@@ -1,15 +1,17 @@
 #!/bin/bash
-# Source: https://github.com/infraguide-org/lab-openstack
+# Source: https://github.com/infraguide-org/lab-scs
 # Copyright (c) 2026 infraguide.org, MIT License
 
 tempest_version=45
-ADMIN_OPENRC_FILE="~/admin-openrc.sh"
+# the credentials come from clouds.yaml, linked by scripts/infra/manager.sh
+# to the one of the OSISM configuration
+CLOUDS_YAML_FILE=~/.config/openstack/clouds.yaml
+export OS_CLOUD=${OS_CLOUD:-admin}
 
-if ! [ -f $(eval echo $ADMIN_OPENRC_FILE) ]
+if ! [ -f $CLOUDS_YAML_FILE ]
 then
-  echo "Missing $ADMIN_OPENRC_FILE"
+  echo "Missing $CLOUDS_YAML_FILE"
   exit 1
-
 fi
 
 sudo apt install build-essential python3.12-dev
@@ -46,6 +48,7 @@ public_net_id=$(openstack network show public1 -f value -c id)
 volume_backend_names=$(openstack volume type list  -f value -c Name | xargs | tr "[ ]" "[,]")
 test_image_id=$(openstack image list -f value | grep cirros | sort -Vk 2 | tail -n1  | awk '{print $1}')
 test_flavor_id=$(openstack flavor show m1.tiny -f value -c id)
+admin_password=$(openstack configuration show --unmask -f value -c auth.password)
 
 cat > etc/tempest.conf <<EOF
 #
@@ -69,7 +72,7 @@ v3_endpoint_type = internalURL
 #test_accounts_file = $workspace/etc/accounts.yml
 #use_dynamic_credentials = False
 admin_username = admin
-admin_password = $OS_PASSWORD
+admin_password = $admin_password
 admin_project_name = admin
 admin_domain_name = Default
 
