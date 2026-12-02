@@ -7,6 +7,9 @@ set -e
 # include the script from setup-sandbox
 curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/setup-sandbox/scripts/infra/deployment.sh | bash
 
+# routes to the external networks (floating IPs) via the router
+curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/setup-sandbox/scripts/infra/external-routes.sh | bash
+
 
 # no dialogs (debconf, needrestart) and no reading from stdin: the script itself
 # comes through the pipe of "curl | bash" and must not be consumed by apt
