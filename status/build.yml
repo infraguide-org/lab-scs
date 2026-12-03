@@ -3,10 +3,38 @@
 # Result of the automatic lab build.
 # Updated periodically by the build job; infraguide.org fetches this file from main at its build time.
 # checks[].text is shown as is on the lab page; status is passed, failed or any other value for pending.
-date: 2026-11-18
-node: none
-duration: 0 sec
+date: 2026-12-01
+node: node61
+duration: 9517 sec
 checks:
   - name: nodes_created
     text: Nodes created
-    status: pending
+    status: passed
+  - name: nodes_configured
+    text: Nodes configured
+    status: passed
+  - name: init
+    text: Initialisation from seed
+    status: passed
+  - name: preps
+    text: Preparations frim manager01
+    status: passed
+  - name: deployment
+    text: Deployment
+    status: passed
+  - name: post_deployment_check
+    text: Post-deployment check
+    status: passed
+  - name: keystone_accessible
+    text: Keystone accessible
+    status: passed
+  - name: dashboard_accessible
+    text: Dashboard accessible
+    status: passed
+  - name: monitoring
+    text: Monitoring accessible and working
+    status: passed
+  - name: smoke_test
+    text: Smoke test
+    status: passed
+
