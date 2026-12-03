@@ -326,7 +326,7 @@ ls -lh  custom-config/lab/config/
 # on manager as deploy                                                      📋
 
 python3 -m venv $VIRTUAL_ENV
-source $VENV_PATH/bin/activate
+source $VIRTUAL_ENV/bin/activate
 
 # Install needed pip packages
 pip install -U pip
@@ -360,7 +360,7 @@ source ~/admin-openrc.sh
 
 sudo docker cp kolla-ansible:/usr/local/share/kolla-ansible/init-runonce /usr/local/bin/
 mkdir -p ~/.config/openstack/
-sudo cat /opt/configuration/environments/openstack/clouds.yml > ~/.config/openstack/clouds.yaml
+sudo cat /opt/configuration/environments/openstack/clouds.yml | tee ~/.config/openstack/clouds.yaml
 
 sed -i -e 's/^  admin:$/  admin: \&admin/' -e '$a\  kolla-admin:\n    <<: *admin' ~/.config/openstack/clouds.yaml
 
@@ -1199,7 +1199,7 @@ EOF
 
 sudo chmod 600 /etc/netplan/80-vlan.yaml
 
-netplan apply
+sudo netplan apply
 ```
 
 ---
