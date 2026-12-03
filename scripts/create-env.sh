@@ -62,7 +62,7 @@ fi
 
 # vars
 LAB_INFRA_NODES_GR1="dns|proxy|registry"
-LAB_INFRA_NODES_GR2="manager|recorder"
+LAB_INFRA_NODES_GR2="manager|seed"
 
 ##############################################################################
 # Infra nodes group1
