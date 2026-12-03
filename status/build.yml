@@ -17,7 +17,7 @@ checks:
     text: Initialisation from seed
     status: passed
   - name: preps
-    text: Preparations frim manager01
+    text: Preparations from manager01
     status: passed
   - name: deployment
     text: Deployment
