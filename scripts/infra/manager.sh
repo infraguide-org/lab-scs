@@ -25,12 +25,21 @@ apt-get install -y \
   skopeo           \
   </dev/null
 
-SYS_USER_NAME=deploy
+OPERATOR_USER_NAME=dragon
+OPERATOR_GROUP_NAME=$OPERATOR_USER_NAME
+usedadd -m -s /bin/bash $OPERATOR_USER_NAME
+mkdir -p /opt/manager/
+cat > /opt/manager/docker-compose.override.yml <<EOF
+---
+services:
+  kolla-ansible:
+    volumes:
+      - "/opt/configuration:/opt/configuration:rw"
+EOF
+chown -R $OPERATOR_USER_NAME:$OPERATOR_GROUP_NAME /opt/manager/
 
-# -f: no error when the group already exists (second run)
-groupadd -f dragon
-# -a: add the groups, keep the existing ones (e.g. sudo)
-usermod -aG docker,dragon $SYS_USER_NAME
+SYS_USER_NAME=deploy
+usermod -aG docker,$OPERATOR_GROUP_NAME $SYS_USER_NAME
 
 sudo -i -u $SYS_USER_NAME bash << "AS_SYS_USER"
 # LAB_NAME is written by create-vm of setup-sandbox through cloud-init
