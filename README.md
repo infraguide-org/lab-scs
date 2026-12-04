@@ -52,8 +52,10 @@ The slides are published on GitHub Pages: [infraguide-org.github.io/lab-scs](htt
 
 | Deck | Content | Files |
 |---|---|---|
-| Introduction | SCS lab introduction | `slides-introduction` |
+| Introduction | OpenStack and Ceph introduction | `slides-introduction` |
 | Deploy | Deploy and operate the cloud | `slides-deploy` |
+| Automation | Automating the cloud with cloud-init, Ansible and Terraform | `slides-automation` |
+| Testing | Automated testing of the cloud | `slides-testing` |
 
 Every deck is available as HTML, PDF and PPTX, for example
 `https://infraguide-org.github.io/lab-scs/slides-deploy.pdf`.
