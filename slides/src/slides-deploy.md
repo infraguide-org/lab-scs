@@ -146,7 +146,7 @@ mermaid.initialize({ startOnLoad: true, theme: 'default' });
 
 ---
 # Deploy OpenStack
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 
 ---
 # OpenStack Network
@@ -208,7 +208,7 @@ $flowUp(manager, registry)
 
 ---
 # Deploy the Manager
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on seed as deploy                                                         📋
 sudo apt install make -y
@@ -231,7 +231,7 @@ scp ~/.ssh/id_rsa* dragon@manager.mgmt:~/.ssh/
 
 ---
 # Prepare the Secrets
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager                                                                📋
 
@@ -249,7 +249,7 @@ docker exec kolla-ansible kolla-genpwd \
 
 ---
 # Bootstrap the Nodes
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager                                                                📋
 osism manage netbox
@@ -266,7 +266,7 @@ osism apply known-hosts
 
 ---
 # Prechecks
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager                                                                📋
 osism validate kolla-connectivity
@@ -280,7 +280,7 @@ done
 
 ---
 # Pull the Images
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager                                                                📋
 
@@ -295,7 +295,7 @@ done
 
 ---
 # Deploy OpenStack: Stage 1
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager, infrastructure services                                       📋
 osism apply common
@@ -308,7 +308,7 @@ osism apply mariadb
 
 ---
 # Deploy OpenStack: Stage 2
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager, OpenStack services                                            📋
 osism apply keystone
@@ -332,7 +332,7 @@ osism apply skyline
 
 ---
 # Deploy OpenStack: Stage 3
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager, all remaining enabled services                                📋
 for service in $(list-kolla-services | grep enabled | awk '{print $1}' \
@@ -347,7 +347,7 @@ osism apply openstackclient
 
 ---
 # Prepare openstack client to use
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager as deploy                                                      📋
 
@@ -404,7 +404,7 @@ EOF
 
 ---
 # Bootstrap a Test Environment
-![bg right:30% 90%](assets/pics/openstack/openstack-deploy-superuser.png)
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
 ```bash
 # on manager as deploy                                                      📋
 
