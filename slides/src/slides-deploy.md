@@ -432,13 +432,13 @@ table, thead, tbody, tr, th, td {
 | | |
 | :--- | :--- |
 | Horizon     | [http://int.os.lab.nfgd.net](http://int.os.lab.nfgd.net/)      |
-| Skyline     | [http://int.os.lab.nfgd.net:9999](http://int.os.lab.nfgd.net/) |
+| Skyline     | [http://int.os.lab.nfgd.net:9999](http://int.os.lab.nfgd.net:9999/) |
 | CLI         | Command Line Interface                  |
 
 
-Check the following files to use with CLI:
-- custom-config/lab/admin-openrc.sh
-- custom-config/lab/clouds.yaml
+Files to use with the CLI, on the manager as deploy:
+- `~/admin-openrc.sh`
+- `~/.config/openstack/clouds.yaml` and `secure.yaml`, `OS_CLOUD=admin` is set in `~/.profile`
 
 ---
 # Operations and Upgrade

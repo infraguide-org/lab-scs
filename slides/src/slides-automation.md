@@ -104,8 +104,8 @@ EOF
 # Run
 ![bg right:50% 30%](assets/pics/openstack-automation/icon-ansible.svg)
 ```bash
-# Copy admin-openrc.sh file from deployment to testing node                 📋
-scp ~/openstack/custom-config/lab/admin-openrc.sh testing.mgmt:~/
+# Copy admin-openrc.sh file from manager to testing node                    📋
+scp ~/admin-openrc.sh testing.mgmt:~/
 
 # Create automation project
 source ~/admin-openrc.sh 
