@@ -63,6 +63,6 @@ windows:
     shell_command_before:
       - cd ~/
     panes:
-      - ssh -t seed.mgmt.lab.nfgd.net  sudo su -
+      - ssh -t seed.mgmt.lab.nfgd.net
       - cd /opt/configuration/
       - cd /opt/configuration/

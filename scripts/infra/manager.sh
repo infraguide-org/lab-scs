@@ -27,8 +27,8 @@ apt-get install -y \
 
 OPERATOR_USER_NAME=dragon
 OPERATOR_GROUP_NAME=$OPERATOR_USER_NAME
-usedadd -m -s /bin/bash $OPERATOR_USER_NAME
-mkdir -p /opt/manager/
+useradd -m -s /bin/bash $OPERATOR_USER_NAME
+mkdir -p /opt/manager /opt/configuration
 cat > /opt/manager/docker-compose.override.yml <<EOF
 ---
 services:
@@ -36,7 +36,7 @@ services:
     volumes:
       - "/opt/configuration:/opt/configuration:rw"
 EOF
-chown -R $OPERATOR_USER_NAME:$OPERATOR_GROUP_NAME /opt/manager/
+chown -R $OPERATOR_USER_NAME:$OPERATOR_GROUP_NAME /opt/manager/ /opt/configuration
 
 SYS_USER_NAME=deploy
 usermod -aG docker,$OPERATOR_GROUP_NAME $SYS_USER_NAME
@@ -91,6 +91,9 @@ function o
 complete -F _openstack o
 
 ##############################################################################
+# osism
+alias kolla-genpwd="docker exec kolla-ansible kolla-genpwd"
+
 # ovn
 export OVN_SB_DB=tcp:10.20.8.32:6642,tcp:10.20.8.33:6642,tcp:10.20.8.34:6642
 export OVN_NB_DB=tcp:10.20.8.32:6641,tcp:10.20.8.33:6641,tcp:10.20.8.34:6641
