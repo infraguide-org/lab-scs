@@ -358,12 +358,21 @@ source $VIRTUAL_ENV/bin/activate
 pip install -U pip
 pip install -r ~/lab-scs/deploy/openstack-cli/requirements.txt
 
-
-cat environments/kolla/secrets.yml | grep keystone_admin_password
+# show the admin password
+sudo cat  /opt/configuration/environments/kolla/secrets.yml \
+| grep keystone_admin_password
 
 export OS_PASSWORD=[keystone_admin_password]
+```
 
-cat > ~/admin-openrc.sh <<EOF
+---
+# Prepare openstack client to use
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
+```bash
+# on manager as deploy                                                      📋
+
+mkdir -p ~/.config/openstack/
+cat > ~/.config/openstack/admin-openrc.sh <<EOF
 #!/usr/bin/env bash
 export OS_AUTH_URL="http://int.os.lab.nfgd.net:5000"
 export OS_PROJECT_NAME="admin"
@@ -382,25 +391,26 @@ if [ -z "$OS_REGION_NAME" ]; then unset OS_REGION_NAME; fi
 export OS_INTERFACE="internal"
 export OS_IDENTITY_API_VERSION="3"
 EOF
-source ~/admin-openrc.sh
-
-sudo docker cp kolla-ansible:/usr/local/share/kolla-ansible/init-runonce /usr/local/bin/
-mkdir -p ~/.config/openstack/
-sudo cat /opt/configuration/environments/openstack/clouds.yml | tee ~/.config/openstack/clouds.yaml
-
-sed -i -e 's/^  admin:$/  admin: \&admin/' -e '$a\  kolla-admin:\n    <<: *admin' ~/.config/openstack/clouds.yaml
-
-cat > ~/.config/openstack/secure.yaml <<EOF
----
-clouds:
-  admin:
-    auth:
-      password: $OS_PASSWORD
-  admin-system:
-    auth:
-      password: $OS_PASSWORD
-EOF
 ```
+
+---
+# Prepare openstack client to use
+![bg right:30% 90%](assets/pics/scs/logo-scs.svg)
+```bash
+# on manager as deploy                                                      📋
+source ~/.config/openstack/admin-openrc.sh
+
+# copy files
+mkdir -p ~/.config/openstack/
+sudo cp /opt/configuration/environments/openstack/clouds.yml ~/.config/openstack/clouds.yaml
+sudo cp /opt/configuration/environments/openstack/secure.yml ~/.config/openstack/secure.yaml
+sudo chown deploy:deploy  ~/.config/openstack/*
+
+# add kolla-admin section
+sed -i -e 's/^  admin:$/  admin: \&admin/' -e '$a\  kolla-admin:\n    <<: *admin' ~/.config/openstack/clouds.yaml
+sed -i -e 's/^  admin:$/  admin: \&admin/' -e '$a\  kolla-admin:\n    <<: *admin' ~/.config/openstack/secure.yaml
+```
+
 
 ---
 # Bootstrap a Test Environment
@@ -408,6 +418,8 @@ EOF
 ```bash
 # on manager as deploy                                                      📋
 
+# copy the script to create a test environment
+sudo docker cp kolla-ansible:/usr/local/share/kolla-ansible/init-runonce /usr/local/bin/
 
 # Create first basic test resources
 KOLLA_CONFIG_PATH=~/.config/openstack/              \
@@ -477,10 +489,14 @@ umount /var/lib/docker;  wipefs /dev/sdb -a; mkfs.ext4 /dev/sdb
 reboot
 
 # 🚚 Redeploy OpenStack services on network03 from the deployment node
-kolla-ansible bootstrap-servers -i inventory/lab --limit ~network03
-kolla-ansible prechecks         -i inventory/lab --limit ~network03
-kolla-ansible pull              -i inventory/lab --limit ~network03
-kolla-ansible reconfigure       -i inventory/lab --limit ~network03
+osism apply bootstrap   --limit ~network03
+# osism apply docker      --limit ~network03
+for c in common openvswitch ovn prometheus
+do
+  osism apply -a precheck    $c --limit ~network03
+  osism apply -a pull        $c --limit ~network03
+  osism apply -a reconfigure $c --limit ~network03
+done
 ```
 ---
 # Replace a Controller Node
@@ -501,15 +517,21 @@ umount /var/lib/docker;  wipefs /dev/sdb -a; mkfs.ext4 /dev/sdb
 reboot
 
 # 🚚 Redeploy OpenStack services on controller03 from the deployment node
-kolla-ansible bootstrap-servers -i inventory/lab --limit ~controller03
-kolla-ansible prechecks         -i inventory/lab --limit ~controller03
-kolla-ansible pull              -i inventory/lab --limit ~controller03
+osism apply bootstrap   --limit ~controller03
+# osism apply docker      --limit ~controller03
 
 # ☕ this will take a while
-kolla-ansible reconfigure       -i inventory/lab --limit ~controller03 --skip-tags keystone
+for c in common cinder glance grafana loadbalancer heat horizon mariadb memcached neutron nova ovn placement prometheus rabbitmq redis skyline
+do
+  osism apply -a precheck    $c --limit ~controller03
+  osism apply -a pull        $c --limit ~controller03
+  osism apply -a reconfigure $c --limit ~controller03
+done
 
 # ⚠️ we have to reconfigure keystone across all controller nodes ⚠️
-kolla-ansible reconfigure       -i inventory/lab                       --tags      keystone
+osism apply -a precheck    keystone
+osism apply -a pull        keystone
+osism apply -a reconfigure keystone
 ```
 ---
 # Clean OVN DBs after rebuilding a controller node
@@ -559,11 +581,20 @@ umount  /var/lib/docker;  wipefs /dev/sdb -a; mkfs.ext4 /dev/sdb
 reboot
 
 # 🚚 Redeploy OpenStack services on compute03 from the deployment node
-kolla-ansible bootstrap-servers -i inventory/lab --limit ~<COMPUTE_NAME>
-kolla-ansible prechecks         -i inventory/lab --limit ~<COMPUTE_NAME>
-kolla-ansible pull              -i inventory/lab --limit ~<COMPUTE_NAME>
-kolla-ansible reconfigure       -i inventory/lab --limit ~<COMPUTE_NAME> --skip-tags ovn
-kolla-ansible reconfigure       -i inventory/lab --tags  ovn
+osism apply bootstrap   --limit ~<COMPUTE_NAME>
+
+for c in cron common neutron nova openvswitch prometheus
+do
+  osism apply -a precheck    $c --limit ~<COMPUTE_NAME>
+  osism apply -a pull        $c --limit ~<COMPUTE_NAME>
+  osism apply -a reconfigure $c --limit ~<COMPUTE_NAME>
+done
+
+# ⚠️ we have to reconfigure ovn across all ovn nodes ⚠️
+osism apply -a precheck    ovn
+osism apply -a pull        ovn
+osism apply -a reconfigure ovn
+
 
 # 🩺 check the compute host, on the compute host
 docker exec -ti nova_libvirt virsh list  --all
@@ -610,16 +641,26 @@ openstack server list    --all  --long
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
 # 📝 Modify inventory, put the new compute host into the hypervisor section 📋
-vim inventory/lab/20_openstack
+# on manager as dragon
+cd /opt/configuration
+vim inventory/20-roles
 
 # 🩺 Check the new host
 
 # 🚚 Deploy OpenStack services on the new compute host
-kolla-ansible bootstrap-servers -i inventory/lab
-kolla-ansible prechecks         -i inventory/lab --limit ~<COMPUTE_NAME>
-kolla-ansible pull              -i inventory/lab --limit ~<COMPUTE_NAME>
-kolla-ansible deploy            -i inventory/lab --limit ~<COMPUTE_NAME> --skip-tags ovn
-kolla-ansible deploy            -i inventory/lab --tags  ovn
+osism apply bootstrap   --limit ~<COMPUTE_NAME>
+
+for c in cron common neutron nova openvswitch prometheus
+do
+  osism apply -a precheck    $c --limit ~<COMPUTE_NAME>
+  osism apply -a pull        $c --limit ~<COMPUTE_NAME>
+  osism apply                $c --limit ~<COMPUTE_NAME>
+done
+
+# ⚠️ we have to deploy/refresh ovn across all ovn nodes ⚠️
+osism apply -a precheck    ovn 
+osism apply -a pull        ovn --limit ~<COMPUTE_NAME>
+osism apply -a             ovn
 
 # 🩺 check the compute host, on the compute host
 docker exec -ti nova_libvirt virsh list  --all
@@ -674,7 +715,7 @@ docker exec ovn_sb_db ovn-sbctl show
 docker exec ovn_sb_db ovn-sbctl chassis-del <COMPUTE_NAME>
 
 # 💥 destroy all openstack services on the compute node
-kolla-ansible destroy -i inventory/lab --limit ~<COMPUTE_NAME> <--yes-i-really-really-mean-it>
+osism apply kolly-destory --limit ~<COMPUTE_NAME> <--yes-i-really-really-mean-it>
 ```
 
 ---
@@ -747,8 +788,8 @@ rabbitmqctl list_bindings
 rabbitmqctl purge_queue   <QUEUE_NAME>
 rabbitmqctl delete_queue  <QUEUE_NAME>
 
-# Repair rabbitmq with kolla-ansible
-kolla-ansible rabbitmq-reset-state -i inventory/lab/
+# Repair rabbitmq
+osism apply rabbitmq-reset-state
 ```
 
 ---
@@ -815,7 +856,7 @@ diff -y --suppress-common-lines  inventory/multinode  inventory/multinode.old
 mv custom-config/lab/passwords.yml custom-config/lab/passwords.yml.old
 cp $VIRTUAL_ENV/share/kolla-ansible/etc_examples/kolla/passwords.yml \
     custom-config/lab/passwords.yml
-kolla-genpwd -p custom-config/lab/passwords.yml
+   -p custom-config/lab/passwords.yml
 kolla-mergepwd \
   --old   custom-config/lab/passwords.yml.old \
   --new   custom-config/lab/passwords.yml     \
@@ -838,17 +879,17 @@ ansible  all -b -m ansible.builtin.shell -a \
 # mysql: see Backup and Recovery
 
 # 🗂️ Force to collect facts
-rm -rf   $VIRTUAL_ENV/ansible-facts/*
-kolla-ansible gather-facts -i inventory/lab
+osism apply facts
 
-# 🩺 Check
-kolla-ansible prechecks    -i inventory/lab
-
-# 📥 Pull images
-kolla-ansible pull         -i inventory/lab
-
-# 🚚 Upgrade
-kolla-ansible upgrade      -i inventory/lab
+for s in $(scripts/list-kolla-services  | grep enabled | awk '{print $1}')
+do
+  # 🩺 Check
+  osism apply -a prechecks $s
+  # 📥 Pull images
+  osism apply -a pull      $s
+  # 🚚 Upgrade
+  osism apply -a upgrade   $s
+done
 ```
 ---
 # High Availability
@@ -898,7 +939,7 @@ grep -r [RESOURCE_ID] /var/log/kolla/[SERVICE]
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
 # Create a new backup                                                       📋
-kolla-ansible mariadb-backup -i inventory/lab
+osism apply mariadb-backup
 
 # Check on the controller
 ls -lh /var/lib/docker/volumes/mariadb_backup/_data/
@@ -907,7 +948,7 @@ ls -lh /var/lib/docker/volumes/mariadb_backup/_data/
 gunzip -c <BACKUP_FILE> | docker exec -i mariadb mysql -u root -p
 
 # If the DB cluster cannot create a quorum
-kolla-ansible mariadb-recovery -i inventory/lab
+osism apply  mariadb-recovery
 ```
 ---
 # Monitoring
@@ -933,15 +974,18 @@ table, thead, tbody, tr, th, td {
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
 # 🔌 Enable central logging                                                 📋
-cat custom-config/lab/globals.d/logging.yml
+cd /opt/configuration
+cat environments/kolla/configuration.yml | grep central_logging
 sed -e 's/enable_central_logging:.*/enable_central_logging: "yes"/' \
-    -i custom-config/lab/globals.d/logging.yml
-cat custom-config/lab/globals.d/logging.yml
+    -i environments/kolla/configuration.yml
+cat environments/kolla/configuration.yml | grep central_logging
 
 # 🚚 Deploy the new service
-kolla-ansible pull          -i inventory/lab --tags opensearch
-kolla-ansible deploy        -i inventory/lab --tags opensearch
-kolla-ansible reconfigure   -i inventory/lab --tags common
+osism apply -a precheck opensearch
+osism apply -a pull     opensearch
+osism apply             opensearch
+
+osism apply -a reconfigure common
 ```
 
 Visit: 
@@ -955,14 +999,20 @@ Visit:
 ![bg right:30% 50%](https://raw.githubusercontent.com/openstack/cloudkitty/refs/heads/master/doc/source/images/cloudkitty-logo.png)
 ```bash
 # 🔌 Enable CloudKitty                                                      📋
-cat custom-config/lab/globals.d/cloudkitty.yml
+cd /opt/configuration
+cat environments/kolla/configuration.yml | grep cloudkitty
 sed -e 's/enable_cloudkitty:.*/enable_cloudkitty: "yes"/' \
-    -i custom-config/lab/globals.d/cloudkitty.yml
-cat custom-config/lab/globals.d/cloudkitty.yml
+    -i environments/kolla/configuration.yml
+
+cat environments/kolla/configuration.yml | grep cloudkitty
 
 # 🚚 Deploy the new service
-kolla-ansible pull   -i inventory/lab --tags influxdb,cloudkitty
-kolla-ansible deploy -i inventory/lab --tags loadbalancer,influxdb,cloudkitty,horizon
+for c in loadbalancer influxdb cloudkitty horizon
+do
+  osism apply -a precheck $c
+  osism apply -a pull     $c
+  osism apply -a deploy   $c
+done
 
 # 🩺 check
 openstack catalog list
@@ -1154,7 +1204,7 @@ openstack subnet create  ${EXT_NET_NAME}-subnet \
 # as workshop user in workshop project
 
 # Activate
-source custom-config/lab/workshop-openrc.sh
+source ~/.config/openstack/workshop-openrc.sh
 
 openstack network create workshop-net
 
@@ -1176,8 +1226,8 @@ openstack router set --external-gateway shared3010 workshop-router
 # as workshop user in workshop project
 
 IMAGE_NAME=ubuntu-24.04
-# IMAGE_NAME=alma-10.1
-# IMAGE_NAME=rocky-10.1
+# IMAGE_NAME=alma-10.3
+# IMAGE_NAME=rocky-10.3
 # IMAGE_NAME=debian-13
 
 openstack keypair create --public-key ~/.ssh/id_ecdsa.pub mykey
