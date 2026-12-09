@@ -3,8 +3,10 @@
   hosts: localhost
   gather_facts: false
   connection: local
+  module_defaults:
+    group/openstack.cloud.openstack:
+      interface: internal
   tasks:
-
     - name: Remove roles assigned to the user
       openstack.cloud.role_assignment:
         user: "{{ project_user }}"

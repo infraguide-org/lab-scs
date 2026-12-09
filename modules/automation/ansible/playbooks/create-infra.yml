@@ -3,8 +3,10 @@
   hosts: localhost
   gather_facts: false
   connection: local
+  module_defaults:
+    group/openstack.cloud.openstack:
+      interface: internal
   tasks:
-
     - name: Create project resources using the new user's credentials
       vars:
         # scoped_auth:
@@ -15,7 +17,6 @@
         #   project_domain_name: "Default"
         #   user_domain_name: "Default"
       block:
-
         - name: Create the private network
           openstack.cloud.network:
             name:    "{{ network_name }}"
@@ -72,6 +73,8 @@
             network:  "{{ network_name }}"
             security_groups: ["{{sec_group_name}}"]
             state:    present
+            wait:     true
+            timeout:  600
 
         - name: Create a persistent block volume
           openstack.cloud.volume:
