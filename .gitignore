@@ -6,3 +6,10 @@ slides/dist/
 # rendered by setup-sandbox/scripts/draw/net-diagrams.sh in the slides workflow
 slides/src/assets/*/env.svg
 slides/src/assets/*/env-*.svg
+modules/automation/terraform/.terraform/
+modules/automation/terraform/.terraform.lock.hcl
+modules/automation/terraform/terraform.tfstate
+clouds.yml
+clouds.yaml
+secure.yml
+secure.yaml
