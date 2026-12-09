@@ -5,7 +5,8 @@ required_version = ">= 0.14.0"
   required_providers {
     openstack = {
       source  = "terraform-provider-openstack/openstack"
-      version = "~> 1.53.0"
+      # version = "~> 1.53"
+      version = "~> 3.3"
     }
   }
 }
@@ -15,9 +16,13 @@ variable "os_password" {
   description = "Openstack password"
 }
 provider "openstack"{
-  user_name   = "automation"
-  tenant_name = "automation"
-  password    = var.os_password
-  auth_url    = "http://int.os.lab.nfgd.net:5000/v3"
-  region      = "RegionOne"
+  user_name     = "automation"
+  tenant_name   = "automation"
+  password      = var.os_password
+  auth_url      = "http://int.os.lab.nfgd.net:5000/v3"
+  region        = "RegionOne"
+  endpoint_type = "internal"
+  endpoint_overrides = {
+    "volumev3" = "http://int.os.lab.nfgd.net:8776/v3/"
+  }
 }
