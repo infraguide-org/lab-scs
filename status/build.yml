@@ -3,9 +3,9 @@
 # Result of the automatic lab build.
 # Updated periodically by the build job; infraguide.org fetches this file from main at its build time.
 # checks[].text is shown as is on the lab page; status is passed, failed or any other value for pending.
-date: 2026-12-01
+date: 2026-12-09
 node: node61
-duration: 9517 sec
+duration: 8192 sec
 checks:
   - name: nodes_created
     text: Nodes created

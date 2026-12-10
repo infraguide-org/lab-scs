@@ -1052,6 +1052,9 @@ sed -e 's/enable_central_logging:.*/enable_central_logging: "yes"/' \
     -i environments/kolla/configuration.yml
 cat environments/kolla/configuration.yml | grep central_logging
 
+# prepare to deploy
+osism apply loadbalancer -t opensearch
+
 # 🚚 Deploy the new service
 osism apply -a precheck opensearch
 osism apply -a pull     opensearch
@@ -1062,8 +1065,8 @@ osism apply -a reconfigure common
 
 Visit: 
 - http://int.os.lab.nfgd.net:5601
-- visualize, create an index pattern
-- discover
+
+➡ discover
 
 ---
 # Expand / Deploy a New Service
