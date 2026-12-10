@@ -41,6 +41,7 @@ chown -R $OPERATOR_USER_NAME:$OPERATOR_GROUP_NAME /opt/manager/ /opt/configurati
 cat > /etc/profile.d/60-scs.sh <<EOF
 #!/bin/bash
 export PATH=/opt/configuration/scripts:$PATH
+export PATH=~/.local/bin:$PATH
 EOF
 
 SYS_USER_NAME=deploy

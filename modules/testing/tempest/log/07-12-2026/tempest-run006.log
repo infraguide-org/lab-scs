@@ -1,0 +1,864 @@
+{0} tempest.api.compute.flavors.test_flavors.FlavorsV2TestJSON.test_get_flavor [0.231863s] ... ok
+{0} tempest.api.compute.flavors.test_flavors.FlavorsV2TestJSON.test_list_flavors [0.133377s] ... ok
+{0} tempest.api.compute.security_groups.test_security_group_rules.SecurityGroupRulesTestJSON.test_security_group_rules_create [1.496969s] ... ok
+{0} tempest.api.compute.security_groups.test_security_group_rules.SecurityGroupRulesTestJSON.test_security_group_rules_list [4.997947s] ... ok
+{0} tempest.api.compute.security_groups.test_security_groups.SecurityGroupsTestJSON.test_security_groups_create_list_delete [6.087041s] ... ok
+{0} tempest.api.compute.servers.test_attach_interfaces.AttachInterfacesUnderV243Test.test_add_remove_fixed_ip [83.027021s] ... ok
+{0} tempest.api.compute.servers.test_create_server.ServersTestBootFromVolume.test_list_servers [0.239243s] ... ok
+{0} tempest.api.compute.servers.test_create_server.ServersTestBootFromVolume.test_verify_server_details [0.001378s] ... ok
+{0} tempest.api.compute.servers.test_create_server.ServersTestJSON.test_list_servers [0.322881s] ... ok
+{0} tempest.api.compute.servers.test_create_server.ServersTestJSON.test_verify_server_details [0.002742s] ... ok
+{0} tempest.api.compute.servers.test_create_server.ServersTestManualDisk.test_list_servers [0.274839s] ... ok
+{0} tempest.api.compute.servers.test_create_server.ServersTestManualDisk.test_verify_server_details [0.000609s] ... ok
+{0} tempest.api.compute.servers.test_server_actions.ServerActionsTestJSON.test_reboot_server_hard [40.209401s] ... ok
+{0} tempest.api.compute.servers.test_server_addresses.ServerAddressesTestJSON.test_list_server_addresses [0.079791s] ... ok
+{0} tempest.api.compute.servers.test_server_addresses.ServerAddressesTestJSON.test_list_server_addresses_by_network [0.154785s] ... ok
+{0} tempest.api.compute.test_versions.TestVersions.test_get_version_details [0.053978s] ... ok
+{0} tempest.api.compute.test_versions.TestVersions.test_list_api_versions [0.020944s] ... ok
+{0} tempest.api.identity.admin.v3.test_credentials.CredentialsTestJSON.test_credentials_create_get_update_delete [0.342068s] ... ok
+{0} tempest.api.identity.admin.v3.test_domains.DomainsTestJSON.test_create_update_delete_domain [1.022491s] ... ok
+{0} tempest.api.identity.admin.v3.test_endpoints.EndPointsTestJSON.test_update_endpoint [0.767546s] ... ok
+{0} tempest.api.identity.admin.v3.test_groups.GroupsV3TestJSON.test_group_users_add_list_delete [3.867004s] ... ok
+{0} tempest.api.identity.admin.v3.test_policies.PoliciesTestJSON.test_create_update_delete_policy [0.272841s] ... ok
+{0} tempest.api.identity.admin.v3.test_regions.RegionsTestJSON.test_create_region_with_specific_id [0.184671s] ... ok
+{0} tempest.api.identity.admin.v3.test_roles.RolesV3TestJSON.test_role_create_update_show_list [0.389423s] ... ok
+{0} tempest.api.identity.admin.v3.test_services.ServicesTestJSON.test_create_update_get_service [0.309467s] ... ok
+{0} tempest.api.identity.admin.v3.test_trusts.TrustsV3TestJSON.test_get_trusts_all [3.009298s] ... ok
+{0} tempest.api.identity.v3.test_api_discovery.TestApiDiscovery.test_api_media_types [0.034550s] ... ok
+{0} tempest.api.identity.v3.test_api_discovery.TestApiDiscovery.test_api_version_resources [0.029551s] ... ok
+{0} tempest.api.identity.v3.test_api_discovery.TestApiDiscovery.test_api_version_statuses [0.036016s] ... ok
+{0} tempest.api.identity.v3.test_api_discovery.TestApiDiscovery.test_list_api_versions [0.013565s] ... ok
+{0} tempest.api.identity.v3.test_domains.DefaultDomainTestJSON.test_default_domain_exists [0.039853s] ... ok
+{0} tempest.api.image.v2.test_images.BasicOperationsImagesTest.test_delete_image [1.176577s] ... ok
+{0} tempest.api.image.v2.test_images.BasicOperationsImagesTest.test_register_upload_get_image_file [2.096210s] ... ok
+{0} tempest.api.image.v2.test_images.BasicOperationsImagesTest.test_update_image [0.258229s] ... ok
+{0} tempest.api.image.v2.test_versions.VersionsTest.test_list_versions [0.011752s] ... ok
+{0} tempest.api.network.test_extensions.ExtensionsTestJSON.test_list_show_extensions [1.342283s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/api/network/test_extensions.py", line 70, in test_list_show_extensions
+    self.assertIn(e, actual_alias)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/testtools/testcase.py", line 579, in assertIn
+    self.assertThat(haystack, Contains(needle), message)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/testtools/testcase.py", line 761, in assertThat
+    raise mismatch_error
+
+    testtools.matchers._impl.MismatchError: 'l3_agent_scheduler' not in ['address-group', 'address-scope', 'agent', 'allowed-address-pairs', 'auto-allocated-topology', 'availability_zone', 'default-subnetpools', 'dhcp_agent_scheduler', 'dns-integration', 'dns-domain-ports', 'dns-integration-domain-keywords', 'empty-string-filtering', 'expose-port-forwarding-in-fip', 'external-net', 'extra_dhcp_opt', 'extraroute', 'extraroute-atomic', 'filter-validation', 'floating-ip-port-forwarding-description', 'floating-ip-port-forwarding-detail', 'floating-ip-port-forwarding-port-ranges', 'fip-port-details', 'flavors', 'floating-ip-port-forwarding', 'floatingip-pools', 'ip-substring-filtering', 'router', 'enable-default-route-bfd', 'enable-default-route-ecmp', 'ext-gw-mode', 'l3-ha', 'external-gateway-multihoming', 'l3-flavors', 'multi-provider', 'net-mtu', 'net-mtu-writable', 'network_availability_zone', 'network-ip-availability', 'network-ip-availability-details', 'pagination', 'port-device-profile', 'port-mac-address-regenerate', 'port-numa-affinity-policy', 'port-numa-affinity-policy-socket', 'port-resource-request', 'port-resource-request-groups', 'binding', 'binding-extended', 'port-security', 'project-id', 'provider', 'qinq', 'qos', 'qos-bw-limit-direction', 'qos-bw-minimum-ingress', 'qos-default', 'qos-fip', 'qos-gateway-ip', 'qos-port-network-policy', 'qos-pps-minimum', 'qos-pps-minimum-rule-alias', 'qos-pps', 'qos-rule-type-details', 'qos-rule-type-filter', 'qos-rules-alias', 'quota-check-limit', 'quota-check-limit-default', 'quotas', 'quota_details', 'rbac-policies', 'rbac-address-scope', 'rbac-security-groups', 'revision-if-match', 'standard-attr-revisions', 'router_availability_zone', 'router-enable-snat', 'security-groups-default-rules', 'security-groups-normalized-cidr', 'security-groups-remote-address-group', 'security-groups-rules-belongs-to-default-sg', 'security-groups-shared-filtering', 'security-group', 'service-type', 'sorting', 'standard-attr-description', 'stateful-security-group', 'subnet-dns-publish-fixed-ip', 'subnet-external-network', 'subnet-service-types', 'subnet_allocation', 'subnetpool-prefix-ops', 'tag-creation', 'standard-attr-tag', 'standard-attr-timestamp', 'vlan-transparent']
+
+
+Captured pythonlogging:
+~~~~~~~~~~~~~~~~~~~~~~~
+    2026-12-09 12:19:47,561 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions 0.164s
+2026-12-09 12:19:47,573 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/address-group 0.010s
+2026-12-09 12:19:47,585 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/address-scope 0.011s
+2026-12-09 12:19:47,596 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/agent 0.011s
+2026-12-09 12:19:47,608 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/allowed-address-pairs 0.011s
+2026-12-09 12:19:47,621 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/auto-allocated-topology 0.012s
+2026-12-09 12:19:47,636 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/availability_zone 0.013s
+2026-12-09 12:19:47,647 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/default-subnetpools 0.011s
+2026-12-09 12:19:47,659 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dhcp_agent_scheduler 0.011s
+2026-12-09 12:19:47,672 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dns-integration 0.012s
+2026-12-09 12:19:47,684 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dns-domain-ports 0.011s
+2026-12-09 12:19:47,696 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dns-integration-domain-keywords 0.011s
+2026-12-09 12:19:47,710 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/empty-string-filtering 0.013s
+2026-12-09 12:19:47,725 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/expose-port-forwarding-in-fip 0.014s
+2026-12-09 12:19:47,738 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/external-net 0.013s
+2026-12-09 12:19:47,749 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/extra_dhcp_opt 0.010s
+2026-12-09 12:19:47,759 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/extraroute 0.009s
+2026-12-09 12:19:47,769 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/extraroute-atomic 0.009s
+2026-12-09 12:19:47,781 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/filter-validation 0.011s
+2026-12-09 12:19:47,796 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET
+     http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding-description 0.014s
+2026-12-09 12:19:47,812 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding-detail 0.015s
+2026-12-09 12:19:47,825 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding-port-ranges 0.012s
+2026-12-09 12:19:47,840 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/fip-port-details 0.013s
+2026-12-09 12:19:47,853 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/flavors 0.013s
+2026-12-09 12:19:47,868 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding 0.013s
+2026-12-09 12:19:47,880 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floatingip-pools 0.012s
+2026-12-09 12:19:47,893 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/ip-substring-filtering 0.012s
+2026-12-09 12:19:47,906 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/router 0.012s
+2026-12-09 12:19:47,918 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/enable-default-route-bfd 0.012s
+2026-12-09 12:19:47,934 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/enable-default-route-ecmp 0.014s
+2026-12-09 12:19:47,946 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/ext-gw-mode 0.012s
+2026-12-09 12:19:47,960 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/l3-ha 0.012s
+2026-12-09 12:19:47,974 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/external-gateway-multihoming 0.013s
+2026-12-09 12:19:47,988 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/l3-flavors 0.014s
+2026-12-09 12:19:48,003 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/multi-provider 0.013s
+2026-12-09 12:19:48,019 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/net-mtu 0.015s
+2026-12-09 12:19:48,034 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/net-mtu-writable 0.014s
+2026-12-09 12:19:48,048 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/network_availability_zone 0.013s
+2026-12-09 12:19:48,064 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/network-ip-availability 0.01
+    4s
+2026-12-09 12:19:48,078 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/network-ip-availability-details 0.013s
+2026-12-09 12:19:48,090 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/pagination 0.011s
+2026-12-09 12:19:48,104 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-device-profile 0.013s
+2026-12-09 12:19:48,117 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-mac-address-regenerate 0.013s
+2026-12-09 12:19:48,130 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-numa-affinity-policy 0.012s
+2026-12-09 12:19:48,143 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-numa-affinity-policy-socket 0.012s
+2026-12-09 12:19:48,156 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-resource-request 0.012s
+2026-12-09 12:19:48,170 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-resource-request-groups 0.013s
+2026-12-09 12:19:48,182 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/binding 0.011s
+2026-12-09 12:19:48,194 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/binding-extended 0.011s
+2026-12-09 12:19:48,203 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-security 0.008s
+2026-12-09 12:19:48,215 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/project-id 0.011s
+2026-12-09 12:19:48,227 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/provider 0.012s
+2026-12-09 12:19:48,240 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qinq 0.012s
+2026-12-09 12:19:48,254 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos 0.013s
+2026-12-09 12:19:48,266 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-bw-limit-direction 0.011s
+2026-12-09 12:19:48,278 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-bw-minimum-ingress 0.011s
+2026-12-09 12:19:48,289 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-default 0.010s
+2026-12-09 12:19:48,300 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-fip 0.010s
+2026-12-09 12:19:48,309 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 2
+    00 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-gateway-ip 0.009s
+2026-12-09 12:19:48,321 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-port-network-policy 0.011s
+2026-12-09 12:19:48,334 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-pps-minimum 0.011s
+2026-12-09 12:19:48,345 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-pps-minimum-rule-alias 0.010s
+2026-12-09 12:19:48,357 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-pps 0.012s
+2026-12-09 12:19:48,369 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-rule-type-details 0.011s
+2026-12-09 12:19:48,380 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-rule-type-filter 0.010s
+2026-12-09 12:19:48,394 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-rules-alias 0.013s
+2026-12-09 12:19:48,408 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quota-check-limit 0.013s
+2026-12-09 12:19:48,417 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quota-check-limit-default 0.008s
+2026-12-09 12:19:48,432 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quotas 0.013s
+2026-12-09 12:19:48,445 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quota_details 0.012s
+2026-12-09 12:19:48,456 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/rbac-policies 0.010s
+2026-12-09 12:19:48,469 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/rbac-address-scope 0.013s
+2026-12-09 12:19:48,482 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/rbac-security-groups 0.012s
+2026-12-09 12:19:48,492 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/revision-if-match 0.009s
+2026-12-09 12:19:48,504 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-revisions 0.012s
+2026-12-09 12:19:48,516 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/router_availability_zone 0.011s
+2026-12-09 12:19:48,527 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/router-enable-snat 0.010s
+2026-12-09 12:19:48,538 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-default-rules 0.010s
+2026-12-09 12:19:48,5
+    49 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-normalized-cidr 0.010s
+2026-12-09 12:19:48,561 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-remote-address-group 0.011s
+2026-12-09 12:19:48,573 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-rules-belongs-to-default-sg 0.011s
+2026-12-09 12:19:48,584 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-shared-filtering 0.011s
+2026-12-09 12:19:48,598 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-group 0.012s
+2026-12-09 12:19:48,607 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/service-type 0.009s
+2026-12-09 12:19:48,618 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/sorting 0.010s
+2026-12-09 12:19:48,626 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-description 0.008s
+2026-12-09 12:19:48,637 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/stateful-security-group 0.011s
+2026-12-09 12:19:48,650 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet-dns-publish-fixed-ip 0.012s
+2026-12-09 12:19:48,661 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet-external-network 0.010s
+2026-12-09 12:19:48,673 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet-service-types 0.011s
+2026-12-09 12:19:48,683 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet_allocation 0.010s
+2026-12-09 12:19:48,692 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnetpool-prefix-ops 0.008s
+2026-12-09 12:19:48,702 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/tag-creation 0.009s
+2026-12-09 12:19:48,712 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-tag 0.010s
+2026-12-09 12:19:48,724 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-timestamp 0.011s
+2026-12-09 12:19:48,736 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/vlan-transparent 0.011s
+
+{0} tempest.api.network.test_floating_ips.FloatingIPTestJSON.test_create_floating_ip_specifying_a_fixed_ip_address [4.243873s] ... ok
+{0} tempest.api.network.test_floating_ips.FloatingIPTestJSON.test_create_list_show_update_delete_floating_ip [6.449285s] ... ok
+{0} tempest.api.network.test_networks.BulkNetworkOpsIpV6Test.test_bulk_create_delete_network [5.676842s] ... ok
+{0} tempest.api.network.test_networks.BulkNetworkOpsIpV6Test.test_bulk_create_delete_port [7.023019s] ... ok
+{0} tempest.api.network.test_networks.BulkNetworkOpsIpV6Test.test_bulk_create_delete_subnet [6.465257s] ... ok
+{0} tempest.api.network.test_networks.BulkNetworkOpsTest.test_bulk_create_delete_network [4.517153s] ... ok
+{0} tempest.api.network.test_networks.BulkNetworkOpsTest.test_bulk_create_delete_port [5.389612s] ... ok
+{0} tempest.api.network.test_networks.BulkNetworkOpsTest.test_bulk_create_delete_subnet [7.831956s] ... ok
+{0} tempest.api.network.test_networks.NetworksIpV6Test.test_create_update_delete_network_subnet [5.903060s] ... ok
+{0} tempest.api.network.test_networks.NetworksIpV6Test.test_external_network_visibility [0.277268s] ... ok
+{0} tempest.api.network.test_networks.NetworksIpV6Test.test_list_networks [0.159339s] ... ok
+{0} tempest.api.network.test_networks.NetworksIpV6Test.test_list_subnets [0.073669s] ... ok
+{0} tempest.api.network.test_networks.NetworksIpV6Test.test_show_network [0.123203s] ... ok
+{0} tempest.api.network.test_networks.NetworksIpV6Test.test_show_subnet [0.078662s] ... ok
+{0} tempest.api.network.test_networks.NetworksTest.test_create_update_delete_network_subnet [4.756258s] ... ok
+{0} tempest.api.network.test_networks.NetworksTest.test_external_network_visibility [0.172705s] ... ok
+{0} tempest.api.network.test_networks.NetworksTest.test_list_networks [0.112553s] ... ok
+{0} tempest.api.network.test_networks.NetworksTest.test_list_subnets [0.075890s] ... ok
+{0} tempest.api.network.test_networks.NetworksTest.test_show_network [0.080837s] ... ok
+{0} tempest.api.network.test_networks.NetworksTest.test_show_subnet [0.046487s] ... ok
+{0} tempest.api.network.test_ports.PortsIpV6TestJSON.test_create_port_in_allowed_allocation_pools [7.209609s] ... ok
+{0} tempest.api.network.test_ports.PortsIpV6TestJSON.test_create_port_with_no_securitygroups [5.430371s] ... ok
+{0} tempest.api.network.test_ports.PortsIpV6TestJSON.test_create_update_delete_port [2.243776s] ... ok
+{0} tempest.api.network.test_ports.PortsIpV6TestJSON.test_list_ports [0.177615s] ... ok
+{0} tempest.api.network.test_ports.PortsIpV6TestJSON.test_show_port [0.129975s] ... ok
+{0} tempest.api.network.test_ports.PortsTestJSON.test_create_port_in_allowed_allocation_pools [7.159769s] ... ok
+{0} tempest.api.network.test_ports.PortsTestJSON.test_create_port_with_no_securitygroups [6.209552s] ... ok
+{0} tempest.api.network.test_ports.PortsTestJSON.test_create_update_delete_port [2.688174s] ... ok
+{0} tempest.api.network.test_ports.PortsTestJSON.test_list_ports [0.248950s] ... ok
+{0} tempest.api.network.test_ports.PortsTestJSON.test_show_port [0.355559s] ... ok
+{0} tempest.api.network.test_routers.RoutersIpV6Test.test_add_multiple_router_interfaces [4.120681s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/api/network/test_routers.py", line 244, in test_add_multiple_router_interfaces
+    network01 = self.networks_client.create_network(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/services/network/networks_client.py", line 27, in create_network
+    return self.create_resource(uri, post_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/services/network/base.py", line 62, in create_resource
+    resp, body = self.post(req_uri, req_post_data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 947, in _error_checker
+    raise exceptions.ServerFault(resp_body, resp=resp,
+
+    tempest.lib.exceptions.ServerFault: Got server fault
+Details: Request Failed: internal server error while processing your request.
+
+
+Captured pythonlogging:
+~~~~~~~~~~~~~~~~~~~~~~~
+    2026-12-09 12:23:00,549 39313 INFO     [tempest.lib.common.rest_client] Request (RoutersIpV6Test:test_add_multiple_router_interfaces): 500 POST http://int.os.lab.nfgd.net:9696/v2.0/networks 4.115s
+
+{0} tempest.api.network.test_routers.RoutersIpV6Test.test_add_remove_router_interface_with_port_id [11.413471s] ... ok
+{0} tempest.api.network.test_routers.RoutersIpV6Test.test_add_remove_router_interface_with_subnet_id [11.631566s] ... ok
+{0} tempest.api.network.test_routers.RoutersIpV6Test.test_create_show_list_update_delete_router [9.280880s] ... ok
+{0} tempest.api.network.test_routers.RoutersTest.test_add_multiple_router_interfaces [23.217256s] ... ok
+{0} tempest.api.network.test_routers.RoutersTest.test_add_remove_router_interface_with_port_id [11.278828s] ... ok
+{0} tempest.api.network.test_routers.RoutersTest.test_add_remove_router_interface_with_subnet_id [11.395309s] ... ok
+{0} tempest.api.network.test_routers.RoutersTest.test_create_show_list_update_delete_router [6.756634s] ... ok
+{0} tempest.api.network.test_security_groups.SecGroupIPv6Test.test_create_list_update_show_delete_security_group [2.582782s] ... ok
+{0} tempest.api.network.test_security_groups.SecGroupIPv6Test.test_create_show_delete_security_group_rule [5.786151s] ... ok
+{0} tempest.api.network.test_security_groups.SecGroupIPv6Test.test_list_security_groups [0.089509s] ... ok
+{0} tempest.api.network.test_security_groups.SecGroupTest.test_create_list_update_show_delete_security_group [2.318956s] ... ok
+{0} tempest.api.network.test_security_groups.SecGroupTest.test_create_show_delete_security_group_rule [5.695425s] ... ok
+{0} tempest.api.network.test_security_groups.SecGroupTest.test_list_security_groups [0.100047s] ... ok
+{0} tempest.api.network.test_subnetpools_extensions.SubnetPoolsTestJSON.test_create_list_show_update_delete_subnetpools [1.018558s] ... ok
+{0} tempest.api.network.test_versions.NetworksApiDiscovery.test_api_version_resources [0.011264s] ... ok
+{0} tempest.api.network.test_versions.NetworksApiDiscovery.test_show_api_v2_details [0.157783s] ... ok
+{0} setUpClass (tempest.api.object_storage.test_account_quotas.AccountQuotasTest) ... SKIPPED: AccountQuotasTest skipped as swift is not available
+{0} setUpClass (tempest.api.object_storage.test_account_services.AccountTest) ... SKIPPED: AccountTest skipped as swift is not available
+{0} setUpClass (tempest.api.object_storage.test_container_quotas.ContainerQuotasTest) ... SKIPPED: ContainerQuotasTest skipped as swift is not available
+{0} setUpClass (tempest.api.object_storage.test_container_services.ContainerTest) ... SKIPPED: ContainerTest skipped as swift is not available
+{0} setUpClass (tempest.api.object_storage.test_object_services.ObjectTest) ... SKIPPED: ObjectTest skipped as swift is not available
+{0} tempest.api.volume.test_versions.VersionsTest.test_list_versions [0.016923s] ... ok
+{0} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_attach_detach_volume_to_instance [37.211542s] ... ok
+{0} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete [8.062315s] ... ok
+{0} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete_from_image [16.948696s] ... ok
+{0} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list [0.104403s] ... ok
+{0} tempest.scenario.test_dashboard_basic_ops.TestDashboardBasicOps.test_basic_scenario [0.062772s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+
+      File "/usr/lib/python3.12/http/client.py", line 1365, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+
+      File "/usr/lib/python3.12/http/client.py", line 1411, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+
+      File "/usr/lib/python3.12/http/client.py", line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+
+      File "/usr/lib/python3.12/http/client.py", line 1120, in _send_output
+    self.send(msg)
+
+      File "/usr/lib/python3.12/http/client.py", line 1064, in send
+    self.connect()
+
+      File "/usr/lib/python3.12/http/client.py", line 1030, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/socket.py", line 852, in create_connection
+    raise exceptions[0]
+
+      File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+
+    ConnectionRefusedError: [Errno 111] Connection refused
+
+    
+During handling of the above exception, another exception occurred:
+
+
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/common/utils/__init__.py", line 65, in wrapper
+    return f(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/scenario/test_dashboard_basic_ops.py", line 139, in test_basic_scenario
+    self.check_login_page()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/scenario/test_dashboard_basic_ops.py", line 84, in check_login_page
+    response = self._get_opener().open(CONF.dashboard.dashboard_url).read()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+
+    urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+
+{0} tempest.scenario.test_network_basic_ops.TestNetworkBasicOps.test_network_basic_ops [162.171995s] ... ok
+{0} tempest.scenario.test_server_basic_ops.TestServerBasicOps.test_server_basic_ops [90.225050s] ... ok
+{0} setUpClass (tempest.scenario.test_server_multinode.TestServerMultinode) ... SKIPPED: Less than 2 compute nodes, skipping multinode tests.
+{0} setUpClass (octavia_tempest_plugin.tests.scenario.v2.test_traffic_ops.TrafficOperationsScenarioTest) ... SKIPPED: TrafficOperationsScenarioTest skipped as load_balancer service is not available.
+{0} neutron_tempest_plugin.api.admin.test_shared_network_extension.RBACSharedNetworksTest.test_create_rbac_policy_with_target_project_none [7.300349s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_shared_network_extension.RBACSharedNetworksTest.test_create_rbac_policy_with_target_project_too_long_id [3.665174s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_shared_network_extension.RBACSharedNetworksTest.test_network_only_visible_to_policy_target [5.362461s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterFloatingIpTestJSON.test_filter_floatingip_tags [1.116975s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterNetworkTestJSON.test_filter_network_tags [1.040005s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterPortTestJSON.test_filter_port_tags [2.615682s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterQosPolicyTestJSON.test_filter_qos_policy_tags [1.441487s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterRouterTestJSON.test_filter_router_tags [1.018196s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterSecGroupTestJSON.test_filter_security_group_tags [0.665464s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterSubnetTestJSON.test_filter_subnet_tags [0.772723s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFilterSubnetpoolTestJSON.test_filter_subnetpool_tags [0.370636s] ... ok
+{0} setUpClass (neutron_tempest_plugin.api.admin.test_tag.TagFilterTrunkTestJSON) [0.000000s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 185, in setUpClass
+    raise value.with_traceback(trace)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 178, in setUpClass
+    cls.resource_setup()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 237, in resource_setup
+    cls.res_ids.append(cls._create_resource())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/common/utils/__init__.py", line 84, in wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 470, in _create_resource
+    return cls.create_trunk(parent_port)['id']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/base.py", line 1107, in create_trunk
+    trunk = client.create_trunk(subports=subports, **kwargs)['trunk']
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/services/network/json/network_client.py", line 754, in create_trunk
+    resp, body = self.post(uri, self.serialize({'trunk': kwargs}))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 872, in _error_checker
+    raise exceptions.NotFound(resp_body, resp=resp)
+
+    tempest.lib.exceptions.NotFound: Object not found
+Details: {'type': 'HTTPNotFound', 'message': 'The resource could not be found.', 'detail': ''}
+
+{0} neutron_tempest_plugin.api.admin.test_tag.TagFloatingIpTestJSON.test_floatingip_tags [4.122536s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagNetworkTestJSON.test_network_tags [2.112819s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagPortTestJSON.test_port_tags [2.934144s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagQosPolicyTestJSON.test_qos_policy_tags [1.994768s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagRouterTestJSON.test_router_tags [3.124887s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagSecGroupTestJSON.test_security_group_tags [2.122906s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagSubnetPoolTestJSON.test_subnetpool_tags [1.735410s] ... ok
+{0} neutron_tempest_plugin.api.admin.test_tag.TagSubnetTestJSON.test_subnet_tags [3.240838s] ... ok
+{0} setUpClass (neutron_tempest_plugin.api.admin.test_tag.TagTrunkTestJSON) [0.000000s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 185, in setUpClass
+    raise value.with_traceback(trace)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 178, in setUpClass
+    cls.resource_setup()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 27, in resource_setup
+    cls.res_id = cls._create_resource()
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/common/utils/__init__.py", line 84, in wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 214, in _create_resource
+    return cls.create_trunk(parent_port)['id']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/base.py", line 1107, in create_trunk
+    trunk = client.create_trunk(subports=subports, **kwargs)['trunk']
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/services/network/json/network_client.py", line 754, in create_trunk
+    resp, body = self.post(uri, self.serialize({'trunk': kwargs}))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 872, in _error_checker
+    raise exceptions.NotFound(resp_body, resp=resp)
+
+    tempest.lib.exceptions.NotFound: Object not found
+Details: {'type': 'HTTPNotFound', 'message': 'The resource could not be found.', 'detail': ''}
+
+{0} neutron_tempest_plugin.api.admin.test_tag.UpdateTagsTest.test_update_tags_affects_only_updated_resource [6.756835s] ... ok
+{0} setUpClass (neutron_tempest_plugin.vpnaas.api.test_vpnaas.VPNaaSTestJSON) [0.000000s] ... FAILED
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 185, in setUpClass
+    raise value.with_traceback(trace)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 178, in setUpClass
+    cls.resource_setup()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/vpnaas/api/test_vpnaas.py", line 57, in resource_setup
+    cls.vpnservice = cls.create_vpnservice(cls.subnet['id'],
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/vpnaas/api/base_vpnaas.py", line 79, in create_vpnservice
+    body = cls.client.create_vpnservice(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/services/network/json/network_client.py", line 146, in _create
+    resp, body = self.post(uri, post_data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 872, in _error_checker
+    raise exceptions.NotFound(resp_body, resp=resp)
+
+    tempest.lib.exceptions.NotFound: Object not found
+Details: {'type': 'HTTPNotFound', 'message': 'The resource could not be found.', 'detail': ''}
+
+
+==============================
+Failed 6 tests - output below:
+==============================
+
+tempest.api.network.test_extensions.ExtensionsTestJSON.test_list_show_extensions[id-ef28c7e6-e646-4979-9d67-deb207bc5564,smoke]
+-------------------------------------------------------------------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/api/network/test_extensions.py", line 70, in test_list_show_extensions
+    self.assertIn(e, actual_alias)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/testtools/testcase.py", line 579, in assertIn
+    self.assertThat(haystack, Contains(needle), message)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/testtools/testcase.py", line 761, in assertThat
+    raise mismatch_error
+
+    testtools.matchers._impl.MismatchError: 'l3_agent_scheduler' not in ['address-group', 'address-scope', 'agent', 'allowed-address-pairs', 'auto-allocated-topology', 'availability_zone', 'default-subnetpools', 'dhcp_agent_scheduler', 'dns-integration', 'dns-domain-ports', 'dns-integration-domain-keywords', 'empty-string-filtering', 'expose-port-forwarding-in-fip', 'external-net', 'extra_dhcp_opt', 'extraroute', 'extraroute-atomic', 'filter-validation', 'floating-ip-port-forwarding-description', 'floating-ip-port-forwarding-detail', 'floating-ip-port-forwarding-port-ranges', 'fip-port-details', 'flavors', 'floating-ip-port-forwarding', 'floatingip-pools', 'ip-substring-filtering', 'router', 'enable-default-route-bfd', 'enable-default-route-ecmp', 'ext-gw-mode', 'l3-ha', 'external-gateway-multihoming', 'l3-flavors', 'multi-provider', 'net-mtu', 'net-mtu-writable', 'network_availability_zone', 'network-ip-availability', 'network-ip-availability-details', 'pagination', 'port-device-profile', 'port-mac-address-regenerate', 'port-numa-affinity-policy', 'port-numa-affinity-policy-socket', 'port-resource-request', 'port-resource-request-groups', 'binding', 'binding-extended', 'port-security', 'project-id', 'provider', 'qinq', 'qos', 'qos-bw-limit-direction', 'qos-bw-minimum-ingress', 'qos-default', 'qos-fip', 'qos-gateway-ip', 'qos-port-network-policy', 'qos-pps-minimum', 'qos-pps-minimum-rule-alias', 'qos-pps', 'qos-rule-type-details', 'qos-rule-type-filter', 'qos-rules-alias', 'quota-check-limit', 'quota-check-limit-default', 'quotas', 'quota_details', 'rbac-policies', 'rbac-address-scope', 'rbac-security-groups', 'revision-if-match', 'standard-attr-revisions', 'router_availability_zone', 'router-enable-snat', 'security-groups-default-rules', 'security-groups-normalized-cidr', 'security-groups-remote-address-group', 'security-groups-rules-belongs-to-default-sg', 'security-groups-shared-filtering', 'security-group', 'service-type', 'sorting', 'standard-attr-description', 'stateful-security-group', 'subnet-dns-publish-fixed-ip', 'subnet-external-network', 'subnet-service-types', 'subnet_allocation', 'subnetpool-prefix-ops', 'tag-creation', 'standard-attr-tag', 'standard-attr-timestamp', 'vlan-transparent']
+
+
+Captured pythonlogging:
+~~~~~~~~~~~~~~~~~~~~~~~
+    2026-12-09 12:19:47,561 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions 0.164s
+2026-12-09 12:19:47,573 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/address-group 0.010s
+2026-12-09 12:19:47,585 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/address-scope 0.011s
+2026-12-09 12:19:47,596 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/agent 0.011s
+2026-12-09 12:19:47,608 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/allowed-address-pairs 0.011s
+2026-12-09 12:19:47,621 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/auto-allocated-topology 0.012s
+2026-12-09 12:19:47,636 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/availability_zone 0.013s
+2026-12-09 12:19:47,647 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/default-subnetpools 0.011s
+2026-12-09 12:19:47,659 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dhcp_agent_scheduler 0.011s
+2026-12-09 12:19:47,672 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dns-integration 0.012s
+2026-12-09 12:19:47,684 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dns-domain-ports 0.011s
+2026-12-09 12:19:47,696 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/dns-integration-domain-keywords 0.011s
+2026-12-09 12:19:47,710 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/empty-string-filtering 0.013s
+2026-12-09 12:19:47,725 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/expose-port-forwarding-in-fip 0.014s
+2026-12-09 12:19:47,738 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/external-net 0.013s
+2026-12-09 12:19:47,749 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/extra_dhcp_opt 0.010s
+2026-12-09 12:19:47,759 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/extraroute 0.009s
+2026-12-09 12:19:47,769 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/extraroute-atomic 0.009s
+2026-12-09 12:19:47,781 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/filter-validation 0.011s
+2026-12-09 12:19:47,796 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET
+     http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding-description 0.014s
+2026-12-09 12:19:47,812 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding-detail 0.015s
+2026-12-09 12:19:47,825 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding-port-ranges 0.012s
+2026-12-09 12:19:47,840 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/fip-port-details 0.013s
+2026-12-09 12:19:47,853 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/flavors 0.013s
+2026-12-09 12:19:47,868 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floating-ip-port-forwarding 0.013s
+2026-12-09 12:19:47,880 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/floatingip-pools 0.012s
+2026-12-09 12:19:47,893 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/ip-substring-filtering 0.012s
+2026-12-09 12:19:47,906 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/router 0.012s
+2026-12-09 12:19:47,918 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/enable-default-route-bfd 0.012s
+2026-12-09 12:19:47,934 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/enable-default-route-ecmp 0.014s
+2026-12-09 12:19:47,946 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/ext-gw-mode 0.012s
+2026-12-09 12:19:47,960 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/l3-ha 0.012s
+2026-12-09 12:19:47,974 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/external-gateway-multihoming 0.013s
+2026-12-09 12:19:47,988 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/l3-flavors 0.014s
+2026-12-09 12:19:48,003 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/multi-provider 0.013s
+2026-12-09 12:19:48,019 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/net-mtu 0.015s
+2026-12-09 12:19:48,034 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/net-mtu-writable 0.014s
+2026-12-09 12:19:48,048 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/network_availability_zone 0.013s
+2026-12-09 12:19:48,064 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/network-ip-availability 0.01
+    4s
+2026-12-09 12:19:48,078 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/network-ip-availability-details 0.013s
+2026-12-09 12:19:48,090 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/pagination 0.011s
+2026-12-09 12:19:48,104 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-device-profile 0.013s
+2026-12-09 12:19:48,117 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-mac-address-regenerate 0.013s
+2026-12-09 12:19:48,130 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-numa-affinity-policy 0.012s
+2026-12-09 12:19:48,143 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-numa-affinity-policy-socket 0.012s
+2026-12-09 12:19:48,156 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-resource-request 0.012s
+2026-12-09 12:19:48,170 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-resource-request-groups 0.013s
+2026-12-09 12:19:48,182 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/binding 0.011s
+2026-12-09 12:19:48,194 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/binding-extended 0.011s
+2026-12-09 12:19:48,203 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/port-security 0.008s
+2026-12-09 12:19:48,215 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/project-id 0.011s
+2026-12-09 12:19:48,227 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/provider 0.012s
+2026-12-09 12:19:48,240 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qinq 0.012s
+2026-12-09 12:19:48,254 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos 0.013s
+2026-12-09 12:19:48,266 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-bw-limit-direction 0.011s
+2026-12-09 12:19:48,278 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-bw-minimum-ingress 0.011s
+2026-12-09 12:19:48,289 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-default 0.010s
+2026-12-09 12:19:48,300 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-fip 0.010s
+2026-12-09 12:19:48,309 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 2
+    00 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-gateway-ip 0.009s
+2026-12-09 12:19:48,321 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-port-network-policy 0.011s
+2026-12-09 12:19:48,334 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-pps-minimum 0.011s
+2026-12-09 12:19:48,345 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-pps-minimum-rule-alias 0.010s
+2026-12-09 12:19:48,357 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-pps 0.012s
+2026-12-09 12:19:48,369 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-rule-type-details 0.011s
+2026-12-09 12:19:48,380 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-rule-type-filter 0.010s
+2026-12-09 12:19:48,394 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/qos-rules-alias 0.013s
+2026-12-09 12:19:48,408 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quota-check-limit 0.013s
+2026-12-09 12:19:48,417 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quota-check-limit-default 0.008s
+2026-12-09 12:19:48,432 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quotas 0.013s
+2026-12-09 12:19:48,445 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/quota_details 0.012s
+2026-12-09 12:19:48,456 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/rbac-policies 0.010s
+2026-12-09 12:19:48,469 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/rbac-address-scope 0.013s
+2026-12-09 12:19:48,482 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/rbac-security-groups 0.012s
+2026-12-09 12:19:48,492 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/revision-if-match 0.009s
+2026-12-09 12:19:48,504 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-revisions 0.012s
+2026-12-09 12:19:48,516 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/router_availability_zone 0.011s
+2026-12-09 12:19:48,527 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/router-enable-snat 0.010s
+2026-12-09 12:19:48,538 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-default-rules 0.010s
+2026-12-09 12:19:48,5
+    49 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-normalized-cidr 0.010s
+2026-12-09 12:19:48,561 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-remote-address-group 0.011s
+2026-12-09 12:19:48,573 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-rules-belongs-to-default-sg 0.011s
+2026-12-09 12:19:48,584 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-groups-shared-filtering 0.011s
+2026-12-09 12:19:48,598 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/security-group 0.012s
+2026-12-09 12:19:48,607 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/service-type 0.009s
+2026-12-09 12:19:48,618 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/sorting 0.010s
+2026-12-09 12:19:48,626 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-description 0.008s
+2026-12-09 12:19:48,637 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/stateful-security-group 0.011s
+2026-12-09 12:19:48,650 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet-dns-publish-fixed-ip 0.012s
+2026-12-09 12:19:48,661 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet-external-network 0.010s
+2026-12-09 12:19:48,673 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet-service-types 0.011s
+2026-12-09 12:19:48,683 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnet_allocation 0.010s
+2026-12-09 12:19:48,692 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/subnetpool-prefix-ops 0.008s
+2026-12-09 12:19:48,702 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/tag-creation 0.009s
+2026-12-09 12:19:48,712 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-tag 0.010s
+2026-12-09 12:19:48,724 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/standard-attr-timestamp 0.011s
+2026-12-09 12:19:48,736 39313 INFO     [tempest.lib.common.rest_client] Request (ExtensionsTestJSON:test_list_show_extensions): 200 GET http://int.os.lab.nfgd.net:9696/v2.0/extensions/vlan-transparent 0.011s
+
+
+tempest.api.network.test_routers.RoutersIpV6Test.test_add_multiple_router_interfaces[id-802c73c9-c937-4cef-824b-2191e24a6aab,smoke]
+-----------------------------------------------------------------------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/api/network/test_routers.py", line 244, in test_add_multiple_router_interfaces
+    network01 = self.networks_client.create_network(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/services/network/networks_client.py", line 27, in create_network
+    return self.create_resource(uri, post_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/services/network/base.py", line 62, in create_resource
+    resp, body = self.post(req_uri, req_post_data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 947, in _error_checker
+    raise exceptions.ServerFault(resp_body, resp=resp,
+
+    tempest.lib.exceptions.ServerFault: Got server fault
+Details: Request Failed: internal server error while processing your request.
+
+
+Captured pythonlogging:
+~~~~~~~~~~~~~~~~~~~~~~~
+    2026-12-09 12:23:00,549 39313 INFO     [tempest.lib.common.rest_client] Request (RoutersIpV6Test:test_add_multiple_router_interfaces): 500 POST http://int.os.lab.nfgd.net:9696/v2.0/networks 4.115s
+
+
+tempest.scenario.test_dashboard_basic_ops.TestDashboardBasicOps.test_basic_scenario[dashboard,id-4f8851b1-0e69-482b-b63b-84c6e76f6c80,smoke]
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+
+      File "/usr/lib/python3.12/http/client.py", line 1365, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+
+      File "/usr/lib/python3.12/http/client.py", line 1411, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+
+      File "/usr/lib/python3.12/http/client.py", line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+
+      File "/usr/lib/python3.12/http/client.py", line 1120, in _send_output
+    self.send(msg)
+
+      File "/usr/lib/python3.12/http/client.py", line 1064, in send
+    self.connect()
+
+      File "/usr/lib/python3.12/http/client.py", line 1030, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/socket.py", line 852, in create_connection
+    raise exceptions[0]
+
+      File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+
+    ConnectionRefusedError: [Errno 111] Connection refused
+
+    
+During handling of the above exception, another exception occurred:
+
+
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/common/utils/__init__.py", line 65, in wrapper
+    return f(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/scenario/test_dashboard_basic_ops.py", line 139, in test_basic_scenario
+    self.check_login_page()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/scenario/test_dashboard_basic_ops.py", line 84, in check_login_page
+    response = self._get_opener().open(CONF.dashboard.dashboard_url).read()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/usr/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+
+    urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+
+
+setUpClass (neutron_tempest_plugin.api.admin.test_tag.TagFilterTrunkTestJSON)
+-----------------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 185, in setUpClass
+    raise value.with_traceback(trace)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 178, in setUpClass
+    cls.resource_setup()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 237, in resource_setup
+    cls.res_ids.append(cls._create_resource())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/common/utils/__init__.py", line 84, in wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 470, in _create_resource
+    return cls.create_trunk(parent_port)['id']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/base.py", line 1107, in create_trunk
+    trunk = client.create_trunk(subports=subports, **kwargs)['trunk']
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/services/network/json/network_client.py", line 754, in create_trunk
+    resp, body = self.post(uri, self.serialize({'trunk': kwargs}))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 872, in _error_checker
+    raise exceptions.NotFound(resp_body, resp=resp)
+
+    tempest.lib.exceptions.NotFound: Object not found
+Details: {'type': 'HTTPNotFound', 'message': 'The resource could not be found.', 'detail': ''}
+
+
+setUpClass (neutron_tempest_plugin.api.admin.test_tag.TagTrunkTestJSON)
+-----------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 185, in setUpClass
+    raise value.with_traceback(trace)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 178, in setUpClass
+    cls.resource_setup()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 27, in resource_setup
+    cls.res_id = cls._create_resource()
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/common/utils/__init__.py", line 84, in wrapper
+    return func(*func_args, **func_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/admin/test_tag.py", line 214, in _create_resource
+    return cls.create_trunk(parent_port)['id']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/api/base.py", line 1107, in create_trunk
+    trunk = client.create_trunk(subports=subports, **kwargs)['trunk']
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/services/network/json/network_client.py", line 754, in create_trunk
+    resp, body = self.post(uri, self.serialize({'trunk': kwargs}))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 872, in _error_checker
+    raise exceptions.NotFound(resp_body, resp=resp)
+
+    tempest.lib.exceptions.NotFound: Object not found
+Details: {'type': 'HTTPNotFound', 'message': 'The resource could not be found.', 'detail': ''}
+
+
+setUpClass (neutron_tempest_plugin.vpnaas.api.test_vpnaas.VPNaaSTestJSON)
+-------------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 185, in setUpClass
+    raise value.with_traceback(trace)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/test.py", line 178, in setUpClass
+    cls.resource_setup()
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/vpnaas/api/test_vpnaas.py", line 57, in resource_setup
+    cls.vpnservice = cls.create_vpnservice(cls.subnet['id'],
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/vpnaas/api/base_vpnaas.py", line 79, in create_vpnservice
+    body = cls.client.create_vpnservice(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/neutron_tempest_plugin/services/network/json/network_client.py", line 146, in _create
+    resp, body = self.post(uri, post_data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 314, in post
+    resp_header, resp_body = self.request(
+                             ^^^^^^^^^^^^^
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 762, in request
+    self._error_checker(resp, resp_body)
+
+      File "/home/deploy/venv/tempest/lib/python3.12/site-packages/tempest/lib/common/rest_client.py", line 872, in _error_checker
+    raise exceptions.NotFound(resp_body, resp=resp)
+
+    tempest.lib.exceptions.NotFound: Object not found
+Details: {'type': 'HTTPNotFound', 'message': 'The resource could not be found.', 'detail': ''}
+
+
+
+======
+Totals
+======
+Ran: 121 tests in 1957.0981 sec.
+ - Passed: 108
+ - Skipped: 7
+ - Expected Fail: 0
+ - Unexpected Success: 0
+ - Failed: 6
+Sum of execute time for each test: 719.0216 sec.
+
+==============
+Worker Balance
+==============
+ - Worker 0 (121 tests) => 0:32:37.098093

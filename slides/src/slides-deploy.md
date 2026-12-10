@@ -257,7 +257,7 @@ osism apply operator -u deploy
 
 osism apply ping
 osism apply facts
-osism sync facts
+osism sync  facts
 osism apply bootstrap
 osism apply ping
 osism apply sshconfig
@@ -323,11 +323,16 @@ osism apply neutron
 osism apply nova
 osism apply horizon
 
-osism apply prometheus
-osism apply grafana
-
 osism apply heat
 osism apply skyline
+
+
+pipx install 'python-gilt<2.0.0'
+cd /opt/configuration
+gilt overlay
+
+osism apply prometheus
+osism apply grafana
 ```
 
 ---
@@ -804,47 +809,57 @@ osism apply rabbitmq-reset-state
 # Roll out the Next Release
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
-# 📝 Update kolla-ansible  on deployment host                               📋
+# 📝 Update configs on seed                                                 📋
 CUR_KA_VER=$(pip list | grep kolla | awk '{print $NF}' | awk -F . '{print $1}')
+# seed
+MANAGER_VERSION=$(curl -s https://api.github.com/repos/osism/release/contents | jq -r '.[].name' | grep -E '^1[01]\.' | sort -rV | head -n1)
+cd ~/lab-scs-config
+sed -i -e "s/manager_version: .*/manager_version: ${MANAGER_VERSION}/g" environments/manager/configuration.yml
+bash run.sh configuration
 
-echo $VIRTUAL_ENV
-deactivate
-python3  -m venv ~/venv/kolla-ansible-$((CUR_KA_VER+1)) 
-source  ~/venv/kolla-ansible-$((CUR_KA_VER+1))/bin/activate
+# review the osism versions
+git ls-remote --tags --sort=-v:refname https://github.com/osism/generics  | grep  tags/v0.20 | sort -t / -rk3 | head -n1 | awk -F / '{print $NF}'
+# set
+GENERICS_TAG=$(git ls-remote --tags --sort=-v:refname https://github.com/osism/generics  | grep  tags/v0.20 | sort -t / -rk3 | head -n1 | awk -F / '{print $NF}')
+sed -i "s/version: v0.*/version: ${GENERICS_TAG}/" gilt.yml
 
-pip install -U pip
-pip install -r requirements.txt
-pip install -U "kolla-ansible<$((CUR_KA_VER + 2)).0"
-kolla-ansible install-deps
+# we have to sync the configs with the manager host
+# first test
+rsync -rlcni \
+  --exclude .git --exclude venv/ --exclude environments/.lab --exclude environments/.vault_pass \
+  --exclude 'secrets.yml' --exclude 'id_rsa*' --exclude '*.pem' --exclude '*.keyring' \
+  ~/lab-scs-config/ dragon@manager.mgmt.lab.nfgd.net:/opt/configuration/
 
-# switch the active virtual env
-rm -rf ~/venv/openstack
-ln -s $VIRTUAL_ENV ~/venv/openstack
+# then run
+rsync -rlci \
+  --exclude .git --exclude venv/ --exclude environments/.lab --exclude environments/.vault_pass \
+  --exclude 'secrets.yml' --exclude 'id_rsa*' --exclude '*.pem' --exclude '*.keyring' \
+  ~/lab-scs-config/ dragon@manager.mgmt.lab.nfgd.net:/opt/configuration/
 
-# reload/relogin and check the environment
-source ~/.profile
-cd ~/openstack/
-echo $VIRTUAL_ENV
-which kolla-ansible
+# refresh manager
+cd ~/lab-scs-config/environments/manager
+./run.sh manager
 ```
+
 
 ---
 # Roll out the Next Release
 ## **Inventory**
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
-# Update inventory                                                          📋
-mv inventory/multinode inventory/multinode.old
-cp $VIRTUAL_ENV/share/kolla-ansible/ansible/inventory/multinode inventory/
-crudini --del inventory/multinode control
-crudini --del inventory/multinode network
-crudini --del inventory/multinode compute
-crudini --del inventory/multinode monitoring
-crudini --del inventory/multinode storage
-crudini --del inventory/multinode loadbalancer:children
+# Update configs on manager as dragon                                       📋
 
-# Review the differences
-diff -y --suppress-common-lines  inventory/multinode  inventory/multinode.old
+MANAGER_VERSION=$(curl -s https://api.github.com/repos/osism/release/contents | jq -r '.[].name' | grep -E '^1[01]\.' | sort -rV | head -n1)
+cd /opt/configuration
+sed -i -e "s/manager_version: .*/manager_version: ${MANAGER_VERSION}/g" environments/manager/configuration.yml
+
+osism get   versions manager
+osism apply facts
+osism get   facts controller01.mgmt.lab.nfgd.net | grep os_family
+
+# review the changes
+git status
+git diff
 ```
 
 ---
@@ -852,18 +867,26 @@ diff -y --suppress-common-lines  inventory/multinode  inventory/multinode.old
 ## **Passwords**
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
-# Update passwords                                                          📋
-mv custom-config/lab/passwords.yml custom-config/lab/passwords.yml.old
-cp $VIRTUAL_ENV/share/kolla-ansible/etc_examples/kolla/passwords.yml \
-    custom-config/lab/passwords.yml
-   -p custom-config/lab/passwords.yml
-kolla-mergepwd \
-  --old   custom-config/lab/passwords.yml.old \
-  --new   custom-config/lab/passwords.yml     \
-  --final custom-config/lab/passwords.yml
+# Update secrets                                                            📋
+mv environments/kolla/secrets.yml environments/kolla/secrets.yml.old
+
+docker exec kolla-ansible cp \
+  /usr/local/share/kolla-ansible/etc_examples/kolla/passwords.yml \
+  /opt/configuration/environments/kolla/secrets.yml
+
+docker exec kolla-ansible kolla-genpwd \
+  -p /opt/configuration/environments/kolla/secrets.yml
+
+docker exec kolla-ansible kolla-mergepwd \
+  --old   /opt/configuration/environments/kolla/secrets.yml.old \
+  --new   /opt/configuration/environments/kolla/secrets.yml     \
+  --final /opt/configuration/environments/kolla/secrets.yml
+
+# Upgrade from manager 10.x to 11.y
+echo 'valkey_master_password: "{{redis_master_password}}"' >> /opt/configuration/environments/kolla/secrets.yml
 
 # Review the differences
-diff -y --suppress-common-lines  custom-config/lab/passwords.yml custom-config/lab/passwords.yml.old
+diff  -y --suppress-common-lines environments/kolla/secrets.yml environments/kolla/secrets.yml.old
 ```
 
 ---
@@ -876,15 +899,27 @@ diff -y --suppress-common-lines  custom-config/lab/passwords.yml custom-config/l
 ansible  all -b -m ansible.builtin.shell -a \
   "mkdir -p ~/backup; cp  -r /etc/kolla ~/backup/$(date +%y%m%d%H%M%S)_kolla" 
 
+docker exec -e ANSIBLE_TRANSFORM_INVALID_GROUP_CHARS=ignore       \
+  osism-ansible ansible -i /ansible/inventory/hosts.yml all -b -m \
+  ansible.builtin.shell -a "mkdir -p ~/backup && cp -r /etc/kolla ~/backup/$(date +%y%m%d%H%M%S)_kolla"
+
+
+docker exec -e ANSIBLE_TRANSFORM_INVALID_GROUP_CHARS=ignore    \
+  osism-ansible ansible -i /ansible/inventory/hosts.yml all -b \
+  -u dragon --private-key /ansible/secrets/id_rsa.operator     \
+  -m ansible.builtin.shell -a "mkdir -p ~/backup && cp -r /etc/kolla ~/backup/$(date +%y%m%d%H%M%S)_kolla"
+
 # mysql: see Backup and Recovery
 
-# 🗂️ Force to collect facts
-osism apply facts
+# first test
+osism apply -a pull    common
+osism apply -a upgrade common
 
-for s in $(scripts/list-kolla-services  | grep enabled | awk '{print $1}')
+# roll out
+for s in $(list-kolla-services  | grep enabled | grep -v common | awk '{print $1}')
 do
   # 🩺 Check
-  osism apply -a prechecks $s
+  # osism apply -a prechecks $s
   # 📥 Pull images
   osism apply -a pull      $s
   # 🚚 Upgrade
@@ -930,7 +965,7 @@ grep -r [RESOURCE_ID] /var/log/kolla/[SERVICE]
 # Backup and Recovery
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 * MySQL   Backup
-* Config  Backup (can be restored by kolla)
+* Config  Backup (can be restored by osism)
 * Volumes Backup (can be ⚠️ partially restored)
 * Message Queues (are recreated if lost)
 
@@ -938,17 +973,54 @@ grep -r [RESOURCE_ID] /var/log/kolla/[SERVICE]
 # Database Backup and Recovery
 ![bg right:30% 50%](assets/pics/openstack/icon-openstack.svg)
 ```bash
-# Create a new backup                                                       📋
+# Create a new full backup on manager from dragon                           📋
+osism get   mariadb-backup-host
 osism apply mariadb-backup
 
 # Check on the controller
 ls -lh /var/lib/docker/volumes/mariadb_backup/_data/
 
-# To restore
-gunzip -c <BACKUP_FILE> | docker exec -i mariadb mysql -u root -p
+# Create an incremental backup
+openstack network create restore-marker
+osism apply mariadb-backup -e mariadb_backup_type=incremental 
+```
 
-# If the DB cluster cannot create a quorum
-osism apply  mariadb-recovery
+---
+# How to restore the DB from a backup?
+
+```bash
+# on controller01 as root                                                   📋
+IMAGE=$(docker inspect --format '{{.Image}}' mariadb)
+ARCHIVE=$(docker run --rm -v mariadb_backup:/backup:ro "$IMAGE" find /backup -name 'mysqlbackup-*' | head -n1)
+
+# prepare
+docker run --rm -v mariadb_backup:/backup "$IMAGE" /bin/bash -euc '
+  mkdir -p /backup/restore/full
+  gunzip -c "$1" | mbstream -x -C /backup/restore/full
+  mariabackup --prepare --target-dir /backup/restore/full' bash "$ARCHIVE"
+
+
+ls -lh /var/lib/docker/volumes/mariadb_backup/_data/restore/full/
+
+# on manager as dragon
+osism apply -a stop mariadb
+
+# copy back data from the backup on controller01 as root
+docker run --rm --volumes-from mariadb --name dbrestore -v mariadb_backup:/backup "$IMAGE" /bin/bash -euc '
+  rm -rf /var/lib/mysql/* /var/lib/mysql/.[!.]* /var/lib/mysql/..?*
+  mariabackup --copy-back --target-dir /backup/restore/full'
+ls -lh /var/lib/docker/volumes/mariadb/_data/
+
+# start the recovery procedure on manager as dragon
+BACKUP_HOST=$(osism get mariadb-backup-host --format script)
+osism apply mariadb-recovery -e 'mariadb_recover_inventory_name=$BACKUP_HOST'
+
+# check on each controller
+p=$(cat /etc/kolla/mariadb/galera.cnf  | grep _auth | awk -F':' '{print $NF}')
+docker exec -it mariadb mariadb -uroot -p$p -e "show status like 'wsrep_cluster_size'; show status like 'wsrep_cluster_status'"
+
+# clean up on controller01 as root
+docker run --rm -v mariadb_backup:/backup "$IMAGE" rm -rf /backup/restore
 ```
 ---
 # Monitoring
