@@ -51,11 +51,6 @@ sudo -i -u $SYS_USER_NAME bash << "AS_SYS_USER"
 # LAB_NAME is written by create-vm of setup-sandbox through cloud-init
 source /etc/profile.d/60-lab.sh
 
-cat >> ~/.profile <<EOF
-
-alias lab-stack='tmuxp load -y ~/tmuxp.yaml'
-EOF
-
 mkdir -p $LAB_NAME && \
 curl -sSL https://github.com/infraguide-org/$LAB_NAME/archive/HEAD.tar.gz | \
 tar -xz -C $LAB_NAME --strip-components=1

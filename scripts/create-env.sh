@@ -18,3 +18,7 @@ wait_for_ssh manager
 scp ~/.ssh/id_* manager:/home/deploy/.ssh/
 wait_for_ssh seed
 scp ~/.ssh/id_* seed:/home/deploy/.ssh/
+
+# the tmux session of the lab, merged with the windows of its dependencies,
+# for the alias lab-stack (scripts/infra/deployment.sh of setup-sandbox)
+./scripts/get-config conf/tmuxp | ssh manager "cat > tmuxp.yaml"
