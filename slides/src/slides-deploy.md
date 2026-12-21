@@ -432,7 +432,7 @@ ENABLE_EXT_NET=1                                    \
 EXT_NET_CIDR=10.30.0.0/24                           \
 EXT_NET_GATEWAY=10.30.0.1                           \
 EXT_NET_RANGE="start=10.30.0.240,end=10.30.0.245"   \
-DEMO_NET_DNS=10.30.0.1                              \
+DEMO_NET_DNS=10.34.10.10                            \
 init-runonce
 ```
 

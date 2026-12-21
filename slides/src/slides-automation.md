@@ -150,6 +150,7 @@ cat .terraform.lock.hcl
 terraform providers 
 
 # Run
+source ~/automation-openrc.sh
 TF_VAR_os_password=$OS_PASSWORD terraform plan
 TF_VAR_os_password=$OS_PASSWORD terraform apply -auto-approve
 ```
