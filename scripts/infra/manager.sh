@@ -53,7 +53,7 @@ source /etc/profile.d/60-lab.sh
 
 cat >> ~/.profile <<EOF
 
-alias lab-stack='tmuxp load -y ~/$LAB_NAME/conf/tmuxp.yaml'
+alias lab-stack='tmuxp load -y ~/tmuxp.yaml'
 EOF
 
 mkdir -p $LAB_NAME && \

@@ -45,19 +45,6 @@ windows:
       - sudo su -
       - sudo su -
       - sudo su -
-  - window_name: infra
-    layout: tiled
-    shell_command_before:
-      - cd ~/
-    panes:
-      - ssh -t router.lab.nfgd.net     sudo su -
-      - ssh -t dns.lab.nfgd.net        sudo su -
-      - ssh -t proxy.lab.nfgd.net      sudo su -
-      - ssh -t registry.lab.nfgd.net   sudo su -
-      - ssh -t hypervisor.lab.nfgd.net
-      - ''
-      - ''
-      - ''
   - window_name: osism
     layout: even-vertical
     shell_command_before:
