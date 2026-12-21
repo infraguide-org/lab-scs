@@ -187,3 +187,19 @@ server_conf:
   ############################################################################
   deployment:
     enabled:     false
+  cephosd05:
+    enabled:     false
+  cephosd06:
+    enabled:     false
+  cephosd11:
+    enabled:     false
+  cephosd12:
+    enabled:     false
+  cephosd13:
+    enabled:     false
+  cephosd14:
+    enabled:     false
+  cephosd15:
+    enabled:     false
+  cephosd16:
+    enabled:     false

@@ -16,7 +16,3 @@ source "$NFGD_HOME/scripts/create-env"
 # ssh keys of the sandbox for the hosts that deploy the lab
 scp ~/.ssh/id_* manager:/home/deploy/.ssh/
 scp ~/.ssh/id_* seed:/home/deploy/.ssh/
-
-# the tmux session of the lab, merged with the windows of its dependencies,
-# for the alias lab-stack (scripts/infra/manager.sh)
-./scripts/get-config conf/tmuxp | ssh manager "cat > tmuxp.yaml"

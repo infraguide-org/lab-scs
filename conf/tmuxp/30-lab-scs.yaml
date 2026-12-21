@@ -31,20 +31,6 @@ windows:
       - ''
       - ''
       - ''
-  - window_name: ceph
-    layout: tiled
-    shell_command_before:
-      - cd ~/
-    panes:
-      - ssh -t cephmon01.strg.lab.nfgd.net sudo su -
-      - ssh -t cephmon02.strg.lab.nfgd.net sudo su -
-      - ssh -t cephmon03.strg.lab.nfgd.net sudo su -
-      - ssh -t cephosd01.strg.lab.nfgd.net sudo su -
-      - ssh -t cephosd02.strg.lab.nfgd.net sudo su -
-      - ssh -t cephosd03.strg.lab.nfgd.net sudo su -
-      - sudo su -
-      - sudo su -
-      - sudo su -
   - window_name: osism
     layout: even-vertical
     shell_command_before:

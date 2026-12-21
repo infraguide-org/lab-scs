@@ -1,6 +1,6 @@
 # Source: https://github.com/infraguide-org/lab-scs
-# Copyright (c) 2026 infraguide.org, MIT License
-# Layout of the network diagrams, replaces the net-diagram.yaml of the dependencies, drawn by scripts/draw/net-diagrams.sh of setup-sandbox.
+# title: SCS Enbironment
+show_addr: true
 # Only the networks listed here are drawn (key = key in network_conf of conf/env/).
 # side:  top | bottom   (default: bottom)
 # style: normal | grey  (default: normal)
@@ -19,4 +19,3 @@ host_groups:
   Network:    {hosts: ["network*"]}
   Compute:    {hosts: ["compute*"], scalable: true}
   Other:      {hosts: [monitor01, testing]}
-
